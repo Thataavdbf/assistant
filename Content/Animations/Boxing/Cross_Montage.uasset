@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This is a template for a Cross animation montage -->
+<Asset>
+  <Properties>
+    <Name>Cross_Montage</Name>
+    <Class>AnimMontage</Class>
+  </Properties>
+  <Montage>
+    <Sections>
+      <Section Name="Cross" StartTime="0.0" EndTime="0.6">
+        <AnimSegment Name="Cross_Anim" StartTime="0.0" EndTime="0.6" />
+        <Notifies>
+          <Notify Time="0.3" NotifyName="PunchImpact" />
+        </Notifies>
+      </Section>
+    </Sections>
+    <SlotName>DefaultSlot</SlotName>
+  </Montage>
+</Asset>

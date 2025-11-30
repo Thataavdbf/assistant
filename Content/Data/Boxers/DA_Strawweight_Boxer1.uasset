@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strawweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Strawweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Carlos "El Rayo" Martinez</BoxerName>
+    <Nickname>El Rayo</Nickname>
+    <WeightClass>Strawweight</WeightClass>
+    <Age>24</Age>
+    <Record>18-2-0</Record>
+    <Height>160</Height>
+    <Reach>165</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>45</JabPower>
+    <CrossPower>55</CrossPower>
+    <HookPower>60</HookPower>
+    <UppercutPower>65</UppercutPower>
+    <HandSpeed>85</HandSpeed>
+    <PunchAccuracy>75</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>70</BlockSkill>
+    <DodgeAbility>80</DodgeAbility>
+    <Chin>60</Chin>
+    <Footwork>85</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>90</Stamina>
+    <Strength>50</Strength>
+    <Durability>65</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.6</AggressionLevel>
+    <CounterPunchingTendency>0.4</CounterPunchingTendency>
+    <BodyShotTendency>0.3</BodyShotTendency>
+  </AIBehavior>
+</Asset>

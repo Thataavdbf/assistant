@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This is a template for a Hook animation montage -->
+<Asset>
+  <Properties>
+    <Name>Hook_Montage</Name>
+    <Class>AnimMontage</Class>
+  </Properties>
+  <Montage>
+    <Sections>
+      <Section Name="Hook" StartTime="0.0" EndTime="0.7">
+        <AnimSegment Name="Hook_Anim" StartTime="0.0" EndTime="0.7" />
+        <Notifies>
+          <Notify Time="0.35" NotifyName="PunchImpact" />
+        </Notifies>
+      </Section>
+    </Sections>
+    <SlotName>DefaultSlot</SlotName>
+  </Montage>
+</Asset>

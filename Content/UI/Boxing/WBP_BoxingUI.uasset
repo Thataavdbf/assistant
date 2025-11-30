@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint Widget for Boxing UI -->
+<Asset>
+  <Properties>
+    <Name>WBP_BoxingUI</Name>
+    <Class>WidgetBlueprint</Class>
+    <ParentClass>BoxingUI</ParentClass>
+  </Properties>
+  <WidgetTree>
+    <CanvasPanel>
+      <!-- Player Health Bar -->
+      <ProgressBar Name="PlayerHealthBar" X="50" Y="50" Width="300" Height="30">
+        <FillColor>Green</FillColor>
+        <Percent>1.0</Percent>
+      </ProgressBar>
+      
+      <!-- Player Stamina Bar -->
+      <ProgressBar Name="PlayerStaminaBar" X="50" Y="90" Width="300" Height="20">
+        <FillColor>Blue</FillColor>
+        <Percent>1.0</Percent>
+      </ProgressBar>
+      
+      <!-- Opponent Health Bar -->
+      <ProgressBar Name="OpponentHealthBar" X="450" Y="50" Width="300" Height="30">
+        <FillColor>Red</FillColor>
+        <Percent>1.0</Percent>
+      </ProgressBar>
+      
+      <!-- Opponent Stamina Bar -->
+      <ProgressBar Name="OpponentStaminaBar" X="450" Y="90" Width="300" Height="20">
+        <FillColor>Orange</FillColor>
+        <Percent>1.0</Percent>
+      </ProgressBar>
+      
+      <!-- Round Timer -->
+      <TextBlock Name="RoundTimerText" X="300" Y="20" Width="200" Height="30">
+        <Text>3:00</Text>
+        <Font>18</Font>
+        <Color>White</Color>
+      </TextBlock>
+      
+      <!-- Round Info -->
+      <TextBlock Name="RoundInfoText" X="300" Y="150" Width="200" Height="30">
+        <Text>Round 1 / 12</Text>
+        <Font>16</Font>
+        <Color>White</Color>
+      </TextBlock>
+      
+      <!-- Status Messages -->
+      <TextBlock Name="StatusText" X="250" Y="200" Width="300" Height="40">
+        <Text>FIGHT!</Text>
+        <Font>24</Font>
+        <Color>Yellow</Color>
+      </TextBlock>
+    </CanvasPanel>
+  </WidgetTree>
+  
+  <EventGraph>
+    <!-- SetPlayerHealth Implementation -->
+    <Function Name="SetPlayerHealth">
+      <Input Name="Percent" Type="float" />
+      <Node Type="Set Percent" Target="PlayerHealthBar" Value="Percent" />
+    </Function>
+    
+    <!-- SetOpponentHealth Implementation -->
+    <Function Name="SetOpponentHealth">
+      <Input Name="Percent" Type="float" />
+      <Node Type="Set Percent" Target="OpponentHealthBar" Value="Percent" />
+    </Function>
+    
+    <!-- SetPlayerStamina Implementation -->
+    <Function Name="SetPlayerStamina">
+      <Input Name="Percent" Type="float" />
+      <Node Type="Set Percent" Target="PlayerStaminaBar" Value="Percent" />
+    </Function>
+    
+    <!-- SetOpponentStamina Implementation -->
+    <Function Name="SetOpponentStamina">
+      <Input Name="Percent" Type="float" />
+      <Node Type="Set Percent" Target="OpponentStaminaBar" Value="Percent" />
+    </Function>
+    
+    <!-- SetRoundTimer Implementation -->
+    <Function Name="SetRoundTimer">
+      <Input Name="TimeRemaining" Type="float" />
+      <Node Type="Format Time" Input="TimeRemaining" Output="FormattedTime" />
+      <Node Type="Set Text" Target="RoundTimerText" Value="FormattedTime" />
+    </Function>
+    
+    <!-- SetCurrentRound Implementation -->
+    <Function Name="SetCurrentRound">
+      <Input Name="Round" Type="int" />
+      <Node Type="Format Round" Input="Round" Output="RoundText" />
+      <Node Type="Set Text" Target="RoundInfoText" Value="RoundText" />
+    </Function>
+    
+    <!-- ShowBreakTime Implementation -->
+    <Function Name="ShowBreakTime">
+      <Node Type="Set Text" Target="StatusText" Value="BREAK TIME!" />
+      <Node Type="Set Color" Target="StatusText" Value="LightBlue" />
+    </Function>
+    
+    <!-- ShowFightTime Implementation -->
+    <Function Name="ShowFightTime">
+      <Node Type="Set Text" Target="StatusText" Value="FIGHT!" />
+      <Node Type="Set Color" Target="StatusText" Value="Yellow" />
+    </Function>
+    
+    <!-- ShowKnockout Implementation -->
+    <Function Name="ShowKnockout">
+      <Input Name="bPlayerWon" Type="bool" />
+      <Node Type="Branch" Condition="bPlayerWon">
+        <True>
+          <Node Type="Set Text" Target="StatusText" Value="YOU WIN!" />
+          <Node Type="Set Color" Target="StatusText" Value="Green" />
+        </True>
+        <False>
+          <Node Type="Set Text" Target="StatusText" Value="YOU LOSE!" />
+          <Node Type="Set Color" Target="StatusText" Value="Red" />
+        </False>
+      </Node>
+    </Function>
+  </EventGraph>
+</Asset>

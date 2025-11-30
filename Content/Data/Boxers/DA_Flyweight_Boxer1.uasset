@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flyweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Flyweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Miguel "Tormenta" Santos</BoxerName>
+    <Nickname>Tormenta</Nickname>
+    <WeightClass>Flyweight</WeightClass>
+    <Age>26</Age>
+    <Record>20-3-0</Record>
+    <Height>163</Height>
+    <Reach>168</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>50</JabPower>
+    <CrossPower>60</CrossPower>
+    <HookPower>65</HookPower>
+    <UppercutPower>70</UppercutPower>
+    <HandSpeed>80</HandSpeed>
+    <PunchAccuracy>70</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>60</BlockSkill>
+    <DodgeAbility>75</DodgeAbility>
+    <Chin>65</Chin>
+    <Footwork>80</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>80</Stamina>
+    <Strength>55</Strength>
+    <Durability>70</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.7</AggressionLevel>
+    <CounterPunchingTendency>0.3</CounterPunchingTendency>
+    <BodyShotTendency>0.4</BodyShotTendency>
+  </AIBehavior>
+</Asset>

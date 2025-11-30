@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint Player Controller for Boxing -->
+<Asset>
+  <Properties>
+    <Name>BP_BoxingPlayerController</Name>
+    <Class>PlayerControllerBlueprint</Class>
+    <ParentClass>BoxingPlayerController</ParentClass>
+  </Properties>
+  
+  <Properties>
+    <!-- Character to spawn -->
+    <CharacterClass>BP_BoxingCharacter</CharacterClass>
+    
+    <!-- Input Mappings (will need to be set in editor) -->
+    <DefaultMappingContexts>
+      <MappingContext>/Game/Input/IMC_Boxing.IMC_Boxing</MappingContext>
+    </DefaultMappingContexts>
+  </Properties>
+  
+  <EventGraph>
+    <!-- BeginPlay Event -->
+    <Event Name="BeginPlay">
+      <Node Type="Parent BeginPlay" />
+      <Node Type="Add Input Mapping Context" />
+    </Event>
+    
+    <!-- On Possess Event -->
+    <Event Name="OnPossess">
+      <Node Type="Parent On Possess" />
+      <Node Type="Set Respawn Transform" Target="Self" Value="InPawn.Transform" />
+    </Event>
+  </EventGraph>
+</Asset>

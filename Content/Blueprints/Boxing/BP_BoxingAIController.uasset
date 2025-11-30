@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint AI Controller for Boxing -->
+<Asset>
+  <Properties>
+    <Name>BP_BoxingAIController</Name>
+    <Class>AIControllerBlueprint</Class>
+    <ParentClass>BoxingAIController</ParentClass>
+  </Properties>
+  
+  <Properties>
+    <!-- AI Behavior Settings -->
+    <AttackRange>150.0</AttackRange>
+    <PreferredDistance>200.0</PreferredDistance>
+    <BlockChance>0.6</BlockChance>
+    <DodgeChance>0.3</DodgeChance>
+    <AttackCooldown>2.0</AttackCooldown>
+  </Properties>
+  
+  <EventGraph>
+    <!-- On Possess Event -->
+    <Event Name="OnPossess">
+      <Node Type="Parent On Possess" />
+      <Node Type="Cast To BoxingCharacter" Input="InPawn" Output="BoxingChar" />
+      <Node Type="Set Boxing Character" Target="Self" Value="BoxingChar" />
+    </Event>
+    
+    <!-- Tick Event -->
+    <Event Name="Tick">
+      <Node Type="Parent Tick" />
+      <Node Type="Find Player Character" Output="PlayerChar" />
+      <Node Type="Set Player Character" Target="Self" Value="PlayerChar" />
+      <Node Type="Decide Action" Target="Self" />
+    </Event>
+  </EventGraph>
+</Asset>

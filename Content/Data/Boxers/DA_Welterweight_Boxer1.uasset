@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welterweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Welterweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Anthony "The Champion" Williams</BoxerName>
+    <Nickname>The Champion</Nickname>
+    <WeightClass>Welterweight</WeightClass>
+    <Age>32</Age>
+    <Record>35-0-0</Record>
+    <Height>183</Height>
+    <Reach>188</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>70</JabPower>
+    <CrossPower>80</CrossPower>
+    <HookPower>85</HookPower>
+    <UppercutPower>90</UppercutPower>
+    <HandSpeed>60</HandSpeed>
+    <PunchAccuracy>80</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>80</BlockSkill>
+    <DodgeAbility>55</DodgeAbility>
+    <Chin>85</Chin>
+    <Footwork>60</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>60</Stamina>
+    <Strength>80</Strength>
+    <Durability>90</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.5</AggressionLevel>
+    <CounterPunchingTendency>0.5</CounterPunchingTendency>
+    <BodyShotTendency>0.6</BodyShotTendency>
+  </AIBehavior>
+</Asset>

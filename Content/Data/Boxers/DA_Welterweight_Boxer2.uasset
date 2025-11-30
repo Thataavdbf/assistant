@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welterweight Boxer 2 -->
+<Asset>
+  <Properties>
+    <Name>DA_Welterweight_Boxer2</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Dmitri "The Bear" Volkov</BoxerName>
+    <Nickname>The Bear</Nickname>
+    <WeightClass>Welterweight</WeightClass>
+    <Age>28</Age>
+    <Record>27-3-0</Record>
+    <Height>185</Height>
+    <Reach>190</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>75</JabPower>
+    <CrossPower>85</CrossPower>
+    <HookPower>90</HookPower>
+    <UppercutPower>95</UppercutPower>
+    <HandSpeed>55</HandSpeed>
+    <PunchAccuracy>70</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>85</BlockSkill>
+    <DodgeAbility>50</DodgeAbility>
+    <Chin>90</Chin>
+    <Footwork>55</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>55</Stamina>
+    <Strength>85</Strength>
+    <Durability>95</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.8</AggressionLevel>
+    <CounterPunchingTendency>0.2</CounterPunchingTendency>
+    <BodyShotTendency>0.7</BodyShotTendency>
+  </AIBehavior>
+</Asset>

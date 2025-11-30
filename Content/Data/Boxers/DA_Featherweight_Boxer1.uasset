@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Featherweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Featherweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>James "Golden" Johnson</BoxerName>
+    <Nickname>Golden</Nickname>
+    <WeightClass>Featherweight</WeightClass>
+    <Age>29</Age>
+    <Record>28-1-0</Record>
+    <Height>173</Height>
+    <Reach>178</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>60</JabPower>
+    <CrossPower>70</CrossPower>
+    <HookPower>75</HookPower>
+    <UppercutPower>80</UppercutPower>
+    <HandSpeed>70</HandSpeed>
+    <PunchAccuracy>80</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>70</BlockSkill>
+    <DodgeAbility>65</DodgeAbility>
+    <Chin>75</Chin>
+    <Footwork>70</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>70</Stamina>
+    <Strength>65</Strength>
+    <Durability>80</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.5</AggressionLevel>
+    <CounterPunchingTendency>0.5</CounterPunchingTendency>
+    <BodyShotTendency>0.4</BodyShotTendency>
+  </AIBehavior>
+</Asset>

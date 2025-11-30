@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bantamweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Bantamweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Roberto "El Toro" Garcia</BoxerName>
+    <Nickname>El Toro</Nickname>
+    <WeightClass>Bantamweight</WeightClass>
+    <Age>27</Age>
+    <Record>25-2-0</Record>
+    <Height>168</Height>
+    <Reach>173</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>55</JabPower>
+    <CrossPower>65</CrossPower>
+    <HookPower>70</HookPower>
+    <UppercutPower>75</UppercutPower>
+    <HandSpeed>75</HandSpeed>
+    <PunchAccuracy>75</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>65</BlockSkill>
+    <DodgeAbility>70</DodgeAbility>
+    <Chin>70</Chin>
+    <Footwork>75</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>75</Stamina>
+    <Strength>60</Strength>
+    <Durability>75</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.6</AggressionLevel>
+    <CounterPunchingTendency>0.4</CounterPunchingTendency>
+    <BodyShotTendency>0.5</BodyShotTendency>
+  </AIBehavior>
+</Asset>

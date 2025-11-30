@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Boxer Selection Widget -->
+<Asset>
+  <Properties>
+    <Name>WBP_BoxerSelection</Name>
+    <Class>WidgetBlueprint</Class>
+    <ParentClass>UserWidget</ParentClass>
+  </Properties>
+  
+  <WidgetTree>
+    <CanvasPanel>
+      <!-- Title -->
+      <TextBlock Name="TitleText" X="300" Y="50" Width="400" Height="50">
+        <Text>Select Your Boxer</Text>
+        <Font>32</Font>
+        <Color>White</Color>
+      </TextBlock>
+      
+      <!-- Weight Class Selection -->
+      <ComboBoxString Name="WeightClassComboBox" X="350" Y="120" Width="300" Height="40">
+        <Options>
+          <Option>Strawweight</Option>
+          <Option>Flyweight</Option>
+          <Option>Bantamweight</Option>
+          <Option>Featherweight</Option>
+          <Option>Lightweight</Option>
+          <Option>Welterweight</Option>
+        </Options>
+      </ComboBoxString>
+      
+      <!-- Boxer List -->
+      <ScrollBox Name="BoxerScrollBox" X="100" Y="200" Width="800" Height="400">
+        <!-- Boxer entries will be populated dynamically -->
+      </ScrollBox>
+      
+      <!-- Selected Boxer Info -->
+      <Border Name="SelectedBoxerPanel" X="100" Y="620" Width="800" Height="150">
+        <BackgroundColor>Black</BackgroundColor>
+        <Content>
+          <VerticalBox>
+            <TextBlock Name="SelectedNameText" Height="30">
+              <Text>Select a boxer</Text>
+              <Font>20</Font>
+              <Color>White</Color>
+            </TextBlock>
+            <TextBlock Name="SelectedStatsText" Height="60">
+              <Text></Text>
+              <Font>14</Font>
+              <Color>LightGray</Color>
+            </TextBlock>
+            <HorizontalBox Height="40">
+              <Button Name="SelectButton" Width="200" Height="40">
+                <Text>Select Boxer</Text>
+              </Button>
+              <Button Name="BackButton" Width="200" Height="40">
+                <Text>Back</Text>
+              </Button>
+            </HorizontalBox>
+          </VerticalBox>
+        </Content>
+      </Border>
+    </CanvasPanel>
+  </WidgetTree>
+  
+  <EventGraph>
+    <!-- Construct Event -->
+    <Event Name="Construct">
+      <Node Type="Populate Weight Classes" />
+      <Node Type="Update Boxer List" />
+    </Event>
+    
+    <!-- Weight Class Changed -->
+    <Event Name="WeightClassComboBox.OnSelectionChanged">
+      <Node Type="Update Boxer List" />
+    </Event>
+    
+    <!-- Update Boxer List Function -->
+    <Function Name="Update Boxer List">
+      <Node Type="Get Selected Weight Class" Output="WeightClass" />
+      <Node Type="Get Boxers By Weight Class" Input="WeightClass" Output="Boxers" />
+      <Node Type="Clear Scroll Box" Target="BoxerScrollBox" />
+      <Node Type="For Each Loop" Array="Boxers">
+        <Body>
+          <Node Type="Create Boxer Entry Widget" Input="Boxer" Output="EntryWidget" />
+          <Node Type="Add to Scroll Box" Target="BoxerScrollBox" Value="EntryWidget" />
+        </Body>
+      </Node>
+    </Function>
+    
+    <!-- Create Boxer Entry Widget Function -->
+    <Function Name="Create Boxer Entry Widget">
+      <Input Name="BoxerStats" Type="BoxerStats" />
+      <Output Name="EntryWidget" Type="UserWidget" />
+      <Node Type="Create Widget" Class="WBP_BoxerEntry" Output="EntryWidget" />
+      <Node Type="Set Boxer Data" Target="EntryWidget" Value="BoxerStats" />
+      <Node Type="Bind On Click" Target="EntryWidget" Function="OnBoxerSelected" />
+    </Function>
+    
+    <!-- On Boxer Selected -->
+    <Function Name="OnBoxerSelected">
+      <Input Name="BoxerStats" Type="BoxerStats" />
+      <Node Type="Set Selected Boxer" Target="Self" Value="BoxerStats" />
+      <Node Type="Update Selected Info Panel" />
+    </Function>
+    
+    <!-- Update Selected Info Panel Function -->
+    <Function Name="Update Selected Info Panel">
+      <Node Type="Get Selected Boxer" Output="Boxer" />
+      <Node Type="Get Display Name" Target="Boxer" Output="Name" />
+      <Node Type="Set Text" Target="SelectedNameText" Value="Name" />
+      <Node Type="Format Stats" Target="Boxer" Output="StatsText" />
+      <Node Type="Set Text" Target="SelectedStatsText" Value="StatsText" />
+    </Function>
+    
+    <!-- Select Button Clicked -->
+    <Event Name="SelectButton.OnClicked">
+      <Node Type="Get Selected Boxer" Output="Boxer" />
+      <Node Type="Validate Selection" Input="Boxer" Output="IsValid" />
+      <Node Type="Branch" Condition="IsValid">
+        <True>
+          <Node Type="Start Match With Boxer" Input="Boxer" />
+        </True>
+        <False>
+          <Node Type="Show Error Message" Text="Please select a boxer" />
+        </False>
+      </Node>
+    </Function>
+    
+    <!-- Back Button Clicked -->
+    <Event Name="BackButton.OnClicked">
+      <Node Type="Go To Main Menu" />
+    </Event>
+  </EventGraph>
+</Asset>

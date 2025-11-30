@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This is a template for a Block animation montage -->
+<Asset>
+  <Properties>
+    <Name>Block_Montage</Name>
+    <Class>AnimMontage</Class>
+  </Properties>
+  <Montage>
+    <Sections>
+      <Section Name="Block_Start" StartTime="0.0" EndTime="0.3">
+        <AnimSegment Name="Block_Start_Anim" StartTime="0.0" EndTime="0.3" />
+      </Section>
+      <Section Name="Block_Loop" StartTime="0.3" EndTime="1.0">
+        <AnimSegment Name="Block_Loop_Anim" StartTime="0.3" EndTime="1.0" />
+      </Section>
+    </Sections>
+    <SlotName>DefaultSlot</SlotName>
+  </Montage>
+</Asset>

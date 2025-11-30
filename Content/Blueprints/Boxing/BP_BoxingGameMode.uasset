@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint GameMode for Boxing -->
+<Asset>
+  <Properties>
+    <Name>BP_BoxingGameMode</Name>
+    <Class>GameModeBlueprint</Class>
+    <ParentClass>BoxingGameMode</ParentClass>
+  </Properties>
+  
+  <DefaultClasses>
+    <PawnClass>BoxingCharacter</PawnClass>
+    <PlayerControllerClass>BoxingPlayerController</PlayerControllerClass>
+    <HUDClass>None</HUDClass>
+    <GameStateClass>GameStateBase</GameStateClass>
+    <PlayerStateClass>PlayerState</PlayerStateClass>
+  </DefaultClasses>
+  
+  <Properties>
+    <!-- Game Mode Settings -->
+    <RoundsPerMatch>12</RoundsPerMatch>
+    <RoundDuration>180.0</RoundDuration>
+    <BreakDuration>60.0</BreakDuration>
+    
+    <!-- UI Settings -->
+    <UIClass>WBP_BoxingUI</UIClass>
+  </Properties>
+  
+  <EventGraph>
+    <!-- BeginPlay Event -->
+    <Event Name="BeginPlay">
+      <Node Type="Parent BeginPlay" />
+      <Node Type="Create Widget" Class="WBP_BoxingUI" Output="UIWidget" />
+      <Node Type="Add to Viewport" Target="UIWidget" />
+    </Event>
+    
+    <!-- StartNewRound Event -->
+    <Event Name="StartNewRound">
+      <Node Type="Parent StartNewRound" />
+      <Node Type="Get UI Widget" Output="UIWidget" />
+      <Node Type="Show Fight Time" Target="UIWidget" />
+      <Node Type="Set Current Round" Target="UIWidget" Value="CurrentRound" />
+      <Node Type="Set Total Rounds" Target="UIWidget" Value="RoundsPerMatch" />
+    </Event>
+    
+    <!-- StartBreak Event -->
+    <Event Name="StartBreak">
+      <Node Type="Parent StartBreak" />
+      <Node Type="Get UI Widget" Output="UIWidget" />
+      <Node Type="Show Break Time" Target="UIWidget" />
+    </Event>
+  </EventGraph>
+</Asset>

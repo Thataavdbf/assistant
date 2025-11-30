@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lightweight Boxer 2 -->
+<Asset>
+  <Properties>
+    <Name>DA_Lightweight_Boxer2</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Rashid "Lightning" Hassan</BoxerName>
+    <Nickname>Lightning</Nickname>
+    <WeightClass>Lightweight</WeightClass>
+    <Age>24</Age>
+    <Record>18-6-0</Record>
+    <Height>180</Height>
+    <Reach>185</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>70</JabPower>
+    <CrossPower>80</CrossPower>
+    <HookPower>75</HookPower>
+    <UppercutPower>90</UppercutPower>
+    <HandSpeed>80</HandSpeed>
+    <PunchAccuracy>85</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>65</BlockSkill>
+    <DodgeAbility>75</DodgeAbility>
+    <Chin>75</Chin>
+    <Footwork>80</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>85</Stamina>
+    <Strength>70</Strength>
+    <Durability>80</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.4</AggressionLevel>
+    <CounterPunchingTendency>0.6</CounterPunchingTendency>
+    <BodyShotTendency>0.4</BodyShotTendency>
+  </AIBehavior>
+</Asset>

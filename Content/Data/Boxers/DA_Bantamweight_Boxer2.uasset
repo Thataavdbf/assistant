@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bantamweight Boxer 2 -->
+<Asset>
+  <Properties>
+    <Name>DA_Bantamweight_Boxer2</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Yuki "The Fox" Yamamoto</BoxerName>
+    <Nickname>The Fox</Nickname>
+    <WeightClass>Bantamweight</WeightClass>
+    <Age>25</Age>
+    <Record>19-5-0</Record>
+    <Height>170</Height>
+    <Reach>175</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>60</JabPower>
+    <CrossPower>70</CrossPower>
+    <HookPower>65</HookPower>
+    <UppercutPower>80</UppercutPower>
+    <HandSpeed>85</HandSpeed>
+    <PunchAccuracy>85</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>70</BlockSkill>
+    <DodgeAbility>80</DodgeAbility>
+    <Chin>65</Chin>
+    <Footwork>85</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>80</Stamina>
+    <Strength>55</Strength>
+    <Durability>70</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.3</AggressionLevel>
+    <CounterPunchingTendency>0.8</CounterPunchingTendency>
+    <BodyShotTendency>0.6</BodyShotTendency>
+  </AIBehavior>
+</Asset>

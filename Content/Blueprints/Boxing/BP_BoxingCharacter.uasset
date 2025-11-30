@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint Character for Boxing -->
+<Asset>
+  <Properties>
+    <Name>BP_BoxingCharacter</Name>
+    <Class>CharacterBlueprint</Class>
+    <ParentClass>BoxingCharacter</ParentClass>
+  </Properties>
+  
+  <Components>
+    <!-- Mesh Component -->
+    <Component Name="Mesh" Type="SkeletalMeshComponent">
+      <SkeletalMesh>/Game/Mannequin/Character/Mesh/SK_Mannequin.SK_Mannequin</SkeletalMesh>
+      <AnimClass>/Game/Mannequin/Animations/ThirdPerson_AnimBP.ThirdPerson_AnimBP_C</AnimClass>
+    </Component>
+    
+    <!-- Camera Boom -->
+    <Component Name="CameraBoom" Type="SpringArmComponent">
+      <TargetArmLength>400.0</TargetArmLength>
+      <bUsePawnControlRotation>true</bUsePawnControlRotation>
+    </Component>
+    
+    <!-- Follow Camera -->
+    <Component Name="FollowCamera" Type="CameraComponent">
+      <AttachTo>CameraBoom</AttachTo>
+    </Component>
+    
+    <!-- Life Bar Widget -->
+    <Component Name="LifeBar" Type="WidgetComponent">
+      <WidgetClass>/Game/Combat/UI/WBP_CombatLifeBar.WBP_CombatLifeBar_C</WidgetClass>
+      <DrawSize X="200" Y="20" />
+    </Component>
+  </Components>
+  
+  <Properties>
+    <!-- Animation Montages -->
+    <JabMontage>/Game/Animations/Boxing/Jab_Montage.Jab_Montage</JabMontage>
+    <CrossMontage>/Game/Animations/Boxing/Cross_Montage.Cross_Montage</CrossMontage>
+    <HookMontage>/Game/Animations/Boxing/Hook_Montage.Hook_Montage</HookMontage>
+    <UppercutMontage>/Game/Animations/Boxing/Uppercut_Montage.Uppercut_Montage</UppercutMontage>
+    <BlockMontage>/Game/Animations/Boxing/Block_Montage.Block_Montage</BlockMontage>
+    <DodgeMontage>/Game/Animations/Boxing/Dodge_Montage.Dodge_Montage</DodgeMontage>
+    
+    <!-- Boxing Properties -->
+    <MaxHealth>100.0</MaxHealth>
+    <MaxStamina>100.0</MaxStamina>
+    <AttackStaminaCost>10.0</AttackStaminaCost>
+    <BlockStaminaDrain>5.0</BlockStaminaDrain>
+    <DodgeStaminaCost>25.0</DodgeStaminaCost>
+    <StaminaRegenRate>10.0</StaminaRegenRate>
+    
+    <!-- Damage Values -->
+    <JabDamage>5.0</JabDamage>
+    <CrossDamage>8.0</CrossDamage>
+    <HookDamage>10.0</HookDamage>
+    <UppercutDamage>12.0</UppercutDamage>
+    
+    <!-- Life Bar Color -->
+    <LifeBarColor>Green</LifeBarColor>
+  </Properties>
+</Asset>

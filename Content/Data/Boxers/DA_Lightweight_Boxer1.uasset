@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lightweight Boxer 1 -->
+<Asset>
+  <Properties>
+    <Name>DA_Lightweight_Boxer1</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Patrick "The Hammer" O'Brien</BoxerName>
+    <Nickname>The Hammer</Nickname>
+    <WeightClass>Lightweight</WeightClass>
+    <Age>30</Age>
+    <Record>30-2-0</Record>
+    <Height>178</Height>
+    <Reach>183</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>65</JabPower>
+    <CrossPower>75</CrossPower>
+    <HookPower>80</HookPower>
+    <UppercutPower>85</UppercutPower>
+    <HandSpeed>65</HandSpeed>
+    <PunchAccuracy>75</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>75</BlockSkill>
+    <DodgeAbility>60</DodgeAbility>
+    <Chin>80</Chin>
+    <Footwork>65</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>65</Stamina>
+    <Strength>75</Strength>
+    <Durability>85</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.7</AggressionLevel>
+    <CounterPunchingTendency>0.3</CounterPunchingTendency>
+    <BodyShotTendency>0.5</BodyShotTendency>
+  </AIBehavior>
+</Asset>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Boxer Entry Widget for Selection List -->
+<Asset>
+  <Properties>
+    <Name>WBP_BoxerEntry</Name>
+    <Class>WidgetBlueprint</Class>
+    <ParentClass>UserWidget</ParentClass>
+  </Properties>
+  
+  <WidgetTree>
+    <Button Name="MainButton" Width="800" Height="80">
+      <BackgroundColor>DarkGray</BackgroundColor>
+      <Content>
+        <HorizontalBox>
+          <!-- Boxer Name -->
+          <TextBlock Name="BoxerNameText" Width="200" Height="80" Padding="20,0,0,0">
+            <Text>Boxer Name</Text>
+            <Font>18</Font>
+            <Color>White</Color>
+            <VerticalAlignment>Center</VerticalAlignment>
+          </TextBlock>
+          
+          <!-- Boxer Record -->
+          <TextBlock Name="RecordText" Width="100" Height="80">
+            <Text>0-0-0</Text>
+            <Font>16</Font>
+            <Color>LightGray</Color>
+            <VerticalAlignment>Center</VerticalAlignment>
+          </TextBlock>
+          
+          <!-- Physical Stats -->
+          <TextBlock Name="PhysicalText" Width="150" Height="80">
+            <Text>Height: 0cm | Reach: 0cm</Text>
+            <Font>14</Font>
+            <Color>LightGray</Color>
+            <VerticalAlignment>Center</VerticalAlignment>
+          </TextBlock>
+          
+          <!-- Overall Rating -->
+          <TextBlock Name="RatingText" Width="100" Height="80">
+            <Text>Overall: 0</Text>
+            <Font>16</Font>
+            <Color>Yellow</Color>
+            <VerticalAlignment>Center</VerticalAlignment>
+          </TextBlock>
+          
+          <!-- Style Indicators -->
+          <HorizontalBox Width="250" Height="80">
+            <TextBlock Name="StyleText" Width="250" Height="80">
+              <Text>Style: Balanced</Text>
+              <Font>14</Font>
+              <Color>Cyan</Color>
+              <VerticalAlignment>Center</VerticalAlignment>
+            </TextBlock>
+          </HorizontalBox>
+        </HorizontalBox>
+      </Content>
+    </Button>
+  </WidgetTree>
+  
+  <EventGraph>
+    <!-- Set Boxer Data Function -->
+    <Function Name="Set Boxer Data">
+      <Input Name="BoxerStats" Type="BoxerStats" />
+      <Node Type="Get Display Name" Target="BoxerStats" Output="Name" />
+      <Node Type="Set Text" Target="BoxerNameText" Value="Name" />
+      
+      <Node Type="Get Record" Target="BoxerStats" Output="Record" />
+      <Node Type="Set Text" Target="RecordText" Value="Record" />
+      
+      <Node Type="Format Physical Stats" Target="BoxerStats" Output="PhysicalText" />
+      <Node Type="Set Text" Target="PhysicalText" Value="PhysicalText" />
+      
+      <Node Type="Get Overall Rating" Target="BoxerStats" Output="Rating" />
+      <Node Type="Format Rating" Input="Rating" Output="RatingText" />
+      <Node Type="Set Text" Target="RatingText" Value="RatingText" />
+      
+      <Node Type="Get Style Description" Target="BoxerStats" Output="StyleText" />
+      <Node Type="Set Text" Target="StyleText" Value="StyleText" />
+    </Function>
+    
+    <!-- Main Button Clicked -->
+    <Event Name="MainButton.OnClicked">
+      <Node Type="Get Boxer Stats" Output="BoxerStats" />
+      <Node Type="On Boxer Selected" Target="ParentWidget" Input="BoxerStats" />
+    </Event>
+    
+    <!-- Format Physical Stats Function -->
+    <Function Name="Format Physical Stats">
+      <Input Name="BoxerStats" Type="BoxerStats" />
+      <Output Name="FormattedText" Type="String" />
+      <Node Type="Get Height" Target="BoxerStats" Output="Height" />
+      <Node Type="Get Reach" Target="BoxerStats" Output="Reach" />
+      <Node Type="Format String" Format="Height: {0}cm | Reach: {1}cm" 
+            Inputs="Height,Reach" Output="FormattedText" />
+    </Function>
+    
+    <!-- Format Rating Function -->
+    <Function Name="Format Rating">
+      <Input Name="Rating" Type="Float" />
+      <Output Name="FormattedText" Type="String" />
+      <Node Type="Format String" Format="Overall: {0}" 
+            Inputs="Rating" Output="FormattedText" />
+    </Function>
+    
+    <!-- Get Style Description Function -->
+    <Function Name="Get Style Description">
+      <Input Name="BoxerStats" Type="BoxerStats" />
+      <Output Name="StyleText" Type="String" />
+      <Node Type="Get Aggression Level" Target="BoxerStats" Output="Aggression" />
+      <Node Type="Get Counter Punching Tendency" Target="BoxerStats" Output="Counter" />
+      <Node Type="Determine Style" Aggression="Aggression" Counter="Counter" Output="StyleText" />
+    </Function>
+    
+    <!-- Determine Style Function -->
+    <Function Name="Determine Style">
+      <Input Name="Aggression" Type="Float" />
+      <Input Name="Counter" Type="Float" />
+      <Output Name="StyleText" Type="String" />
+      <Node Type="Branch" Condition="Aggression > 0.6">
+        <True>
+          <Node Type="Branch" Condition="Counter > 0.5">
+            <True>
+              <Node Type="Return String" Value="Style: Aggressive Counter" />
+            </True>
+            <False>
+              <Node Type="Return String" Value="Style: Pressure Fighter" />
+            </False>
+          </Node>
+        </True>
+        <False>
+          <Node Type="Branch" Condition="Counter > 0.6">
+            <True>
+              <Node Type="Return String" Value="Style: Counter Puncher" />
+            </True>
+            <False>
+              <Node Type="Return String" Value="Style: Balanced" />
+            </False>
+          </Node>
+        </False>
+      </Node>
+    </Function>
+  </EventGraph>
+</Asset>

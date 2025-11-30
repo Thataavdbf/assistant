@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strawweight Boxer 2 -->
+<Asset>
+  <Properties>
+    <Name>DA_Strawweight_Boxer2</Name>
+    <Class>DataAsset</Class>
+    <ParentClass>BoxerStats</ParentClass>
+  </Properties>
+  
+  <BoxerInfo>
+    <BoxerName>Kenji "The Shadow" Tanaka</BoxerName>
+    <Nickname>The Shadow</Nickname>
+    <WeightClass>Strawweight</WeightClass>
+    <Age>28</Age>
+    <Record>22-1-0</Record>
+    <Height>158</Height>
+    <Reach>162</Reach>
+  </BoxerInfo>
+  
+  <Offensive>
+    <JabPower>50</JabPower>
+    <CrossPower>60</CrossPower>
+    <HookPower>55</HookPower>
+    <UppercutPower>70</UppercutPower>
+    <HandSpeed>90</HandSpeed>
+    <PunchAccuracy>85</PunchAccuracy>
+  </Offensive>
+  
+  <Defensive>
+    <BlockSkill>65</BlockSkill>
+    <DodgeAbility>90</DodgeAbility>
+    <Chin>55</Chin>
+    <Footwork>95</Footwork>
+  </Defensive>
+  
+  <Physical>
+    <Stamina>85</Stamina>
+    <Strength>45</Strength>
+    <Durability>60</Durability>
+  </Physical>
+  
+  <AIBehavior>
+    <AggressionLevel>0.3</AggressionLevel>
+    <CounterPunchingTendency>0.7</CounterPunchingTendency>
+    <BodyShotTendency>0.5</BodyShotTendency>
+  </AIBehavior>
+</Asset>
